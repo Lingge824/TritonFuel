@@ -29,4 +29,7 @@ def label_food(row):
         return "balanced"
 
 menu["fitness_category"] = menu.apply(label_food, axis=1)
-print(menu)
+menu[["dish_name", "calories", "protein", "fat", "carbs", "sugar", 
+    "fitness_category"]].to_csv("data/menu_processed.csv", index=False)
+print(menu[["dish_name", "calories", "protein", "fat", "carbs", "sugar", 
+    "fitness_category"]])
