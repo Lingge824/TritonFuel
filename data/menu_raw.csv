@@ -1,4 +1,11 @@
-dish_name,nutrition_info
-Grilled Chicken,"250 kcal, 25g protein, 5g fat, 0g sugar"
-Veggie Stir Fry,"180 kcal, 8g protein, 2g fat, 20g carbs"
-Oatmeal,"150 kcal, 5g protein, 3g fat, 27g carbs"
+date,dining_hall,meal_period,dish_name,nutrition_text
+TBD,64 Degrees,unknown,Indonesian Chicken Rice Bowl,"625 kcal, 20g fat, 69g carbs, 3g fiber, 8g sugar, 36g protein, 892mg sodium"
+TBD,64 Degrees,unknown,Beef Rendang Rice Bowl,"653 kcal, 27g fat, 72g carbs, 4g fiber, 6g sugar, 31g protein, 915mg sodium"
+TBD,64 Degrees,unknown,Indonesian Chicken Fried Rice Bowl,"639 kcal, 22g fat, 68g carbs, 3g fiber, 8g sugar, 36g protein, 1283mg sodium"
+TBD,64 Degrees,unknown,Beef Rendang Fried Rice Bowl,"668 kcal, 29g fat, 71g carbs, 4g fiber, 6g sugar, 31g protein, 1306mg sodium"
+TBD,64 Degrees,unknown,Indonesian Honey Sambal Wings,"709 kcal, 51g fat, 12g carbs, 0g fiber, 5g sugar, 50g protein, 759mg sodium"
+TBD,64 Degrees,unknown,Spring Rolls,"80 kcal, 1g fat, 14g carbs, 0g fiber, 4g sugar, 2g protein, 300mg sodium"
+TBD,64 Degrees,unknown,Chicken Potstickers,"88 kcal, 1g fat, 13g carbs, 1g fiber, 1g sugar, 4g protein, 284mg sodium"
+TBD,64 Degrees,unknown,Steamed Pork Bun,"456 kcal, 19g fat, 51g carbs, 2g fiber, 15g sugar, 10g protein, 500mg sodium"
+TBD,64 Degrees,unknown,Wok Fired Spring Vegetables,"166 kcal, 14g fat, 10g carbs, 2g fiber, 3g sugar, 3g protein, 549mg sodium"
+TBD,64 Degrees,unknown,Garlic Fried Rice,"158 kcal, 1g fat, 33g carbs, 3g fiber, 2g sugar, 3g protein, 298mg sodium"

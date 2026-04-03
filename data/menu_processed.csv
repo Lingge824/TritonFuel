@@ -1,4 +1,11 @@
-dish_name,calories,protein,fat,carbs,sugar,fitness_category
-Grilled Chicken,250.0,25.0,5.0,0.0,0.0,protein-dense
-Veggie Stir Fry,180.0,8.0,2.0,20.0,0.0,light
-Oatmeal,150.0,5.0,3.0,27.0,0.0,light
+date,dining_hall,meal_period,dish_name,nutrition_text,calories,protein_g,fat_g,carbs_g,sugar_g,fiber_g,sodium_mg,protein_per_100kcal,sugar_per_100kcal,fiber_per_100kcal,is_high_protein,is_high_sugar,is_high_sodium,is_cut_friendly,is_bulk_friendly,gym_score
+TBD,64 Degrees,unknown,Indonesian Honey Sambal Wings,"709 kcal, 51g fat, 12g carbs, 0g fiber, 5g sugar, 50g protein, 759mg sodium",709,50,51,12,5,0,759,7.052186177715091,0.7052186177715092,0.0,True,False,False,False,True,59.150999999999996
+TBD,64 Degrees,unknown,Indonesian Chicken Rice Bowl,"625 kcal, 20g fat, 69g carbs, 3g fiber, 8g sugar, 36g protein, 892mg sodium",625,36,20,69,8,3,892,5.76,1.28,0.48,True,False,True,False,True,47.358
+TBD,64 Degrees,unknown,Indonesian Chicken Fried Rice Bowl,"639 kcal, 22g fat, 68g carbs, 3g fiber, 8g sugar, 36g protein, 1283mg sodium",639,36,22,68,8,3,1283,5.633802816901409,1.2519561815336464,0.4694835680751174,True,False,True,False,True,45.827
+TBD,64 Degrees,unknown,Beef Rendang Rice Bowl,"653 kcal, 27g fat, 72g carbs, 4g fiber, 6g sugar, 31g protein, 915mg sodium",653,31,27,72,6,4,915,4.747320061255743,0.9188361408882083,0.6125574272588056,False,False,True,False,True,38.055
+TBD,64 Degrees,unknown,Beef Rendang Fried Rice Bowl,"668 kcal, 29g fat, 71g carbs, 4g fiber, 6g sugar, 31g protein, 1306mg sodium",668,31,29,71,6,4,1306,4.640718562874251,0.8982035928143712,0.5988023952095809,False,False,True,False,True,36.514
+TBD,64 Degrees,unknown,Chicken Potstickers,"88 kcal, 1g fat, 13g carbs, 1g fiber, 1g sugar, 4g protein, 284mg sodium",88,4,1,13,1,1,284,4.545454545454546,1.1363636363636365,1.1363636363636365,False,False,False,True,False,6.336
+TBD,64 Degrees,unknown,Garlic Fried Rice,"158 kcal, 1g fat, 33g carbs, 3g fiber, 2g sugar, 3g protein, 298mg sodium",158,3,1,33,2,3,298,1.89873417721519,1.2658227848101267,1.89873417721519,False,False,False,False,False,5.122
+TBD,64 Degrees,unknown,Spring Rolls,"80 kcal, 1g fat, 14g carbs, 0g fiber, 4g sugar, 2g protein, 300mg sodium",80,2,1,14,4,0,300,2.5,5.0,0.0,False,False,False,False,False,-3.5999999999999996
+TBD,64 Degrees,unknown,Wok Fired Spring Vegetables,"166 kcal, 14g fat, 10g carbs, 2g fiber, 3g sugar, 3g protein, 549mg sodium",166,3,14,10,3,2,549,1.8072289156626504,1.8072289156626504,1.2048192771084338,False,False,False,False,False,-4.7090000000000005
+TBD,64 Degrees,unknown,Steamed Pork Bun,"456 kcal, 19g fat, 51g carbs, 2g fiber, 15g sugar, 10g protein, 500mg sodium",456,10,19,51,15,2,500,2.1929824561403506,3.289473684210526,0.43859649122807015,False,True,False,False,False,-14.059999999999999

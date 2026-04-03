@@ -17,7 +17,7 @@ FEATURE_COLUMNS = [
 def load_and_prepare_data(file_path):
     df = pd.read_csv(file_path)
 
-    # 只保留特征完整的行
+ 
     df_model = df.dropna(subset=FEATURE_COLUMNS).copy()
 
     X = df_model[FEATURE_COLUMNS]
