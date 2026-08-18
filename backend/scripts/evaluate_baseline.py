@@ -1,0 +1,118 @@
+from collections import Counter
+
+from backend.app.data.loaders import load_seed_meals
+from backend.app.recommender.constraints import filter_meals
+from backend.app.recommender.ranker import (
+    RANKER_NAME,
+    RANKER_VERSION,
+    rank_meals,
+)
+from backend.app.schemas.recommendation import (
+    RecommendationContext,
+)
+from backend.app.schemas.user import UserProfile
+
+
+FITNESS_GOALS = ("cut", "maintain", "bulk")
+
+
+def make_user(fitness_goal: str) -> UserProfile:
+    return UserProfile(
+        user_id=f"demo_{fitness_goal}",
+        height_cm=175,
+        weight_kg=70,
+        age=20,
+        activity_level="moderate",
+        fitness_goal=fitness_goal,
+        budget_per_meal=8,
+    )
+
+
+def make_context() -> RecommendationContext:
+    return RecommendationContext(
+        meal_type="Lunch",
+        target_meal_calories=600,
+        target_meal_protein_g=40,
+        top_k=5,
+    )
+
+
+def format_location(meal) -> str:
+    dining_hall = getattr(meal, "dining_hall", None)
+
+    if dining_hall:
+        return dining_hall
+
+    return meal.source_name
+
+
+def main() -> None:
+    meals = load_seed_meals()
+    context = make_context()
+
+    filter_result = filter_meals(
+        meals=meals,
+        user=make_user("maintain"),
+        requested_meal_type=context.meal_type,
+    )
+
+    reason_counts = Counter(
+        reason
+        for reasons in filter_result.rejected_reasons.values()
+        for reason in reasons
+    )
+
+    print(f"Ranker: {RANKER_NAME} {RANKER_VERSION}")
+    print(f"Total meals: {len(meals)}")
+    print(
+        f"Eligible meals: "
+        f"{len(filter_result.eligible_meals)}"
+    )
+    print(
+        f"Rejection reasons: "
+        f"{dict(reason_counts)}"
+    )
+
+    for goal in FITNESS_GOALS:
+        user = make_user(goal)
+
+        ranked_meals = rank_meals(
+            meals=filter_result.eligible_meals,
+            user=user,
+            context=context,
+        )
+
+        print(f"\n===== GOAL: {goal.upper()} =====")
+
+        for position, result in enumerate(
+            ranked_meals,
+            start=1,
+        ):
+            meal = result.meal
+            price = (
+                f"${meal.price:.2f}"
+                if meal.price is not None
+                else "unknown"
+            )
+
+            components = ", ".join(
+                f"{name}={score:.3f}"
+                for name, score
+                in result.component_scores.items()
+            )
+
+            print(
+                f"{position}. {meal.name} "
+                f"[{format_location(meal)}]\n"
+                f"   id={meal.meal_id}\n"
+                f"   score={result.score:.3f}, "
+                f"price={price}, "
+                f"calories={meal.calories:.0f}, "
+                f"protein={meal.protein_g:.1f}g\n"
+                f"   components: {components}"
+            )
+
+
+if __name__ == "__main__":
+    main()
+    
