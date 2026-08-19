@@ -1,3 +1,6 @@
+from backend.app.evaluation.metrics import (
+    evaluate_recommendations,
+)
 from collections import Counter
 
 from backend.app.data.loaders import load_seed_meals
@@ -112,7 +115,42 @@ def main() -> None:
                 f"   components: {components}"
             )
 
+        metrics = evaluate_recommendations(
+            results=ranked_meals,
+            user=user,
+            context=context,
+        )
+
+        print("\nEvaluation metrics:")
+        print(
+            "  recommendation_count="
+            f"{metrics.recommendation_count}"
+        )
+        print(
+            "  mean_rank_score="
+            f"{metrics.mean_rank_score:.3f}"
+        )
+        print(
+            "  mean_calorie_relative_error="
+            f"{metrics.mean_calorie_relative_error:.3f}"
+        )
+        print(
+            "  calorie_within_tolerance_rate="
+            f"{metrics.calorie_within_tolerance_rate:.3f}"
+        )
+        print(
+            "  mean_protein_shortfall_g="
+            f"{metrics.mean_protein_shortfall_g:.1f}"
+        )
+        print(
+            "  protein_target_hit_rate="
+            f"{metrics.protein_target_hit_rate:.3f}"
+        )
+        print(
+            "  constraint_violation_rate="
+            f"{metrics.constraint_violation_rate:.3f}"
+        )
+
 
 if __name__ == "__main__":
     main()
-    
