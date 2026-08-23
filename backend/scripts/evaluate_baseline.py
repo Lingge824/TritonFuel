@@ -58,6 +58,68 @@ def main() -> None:
         user=make_user("maintain"),
         requested_meal_type=context.meal_type,
     )
+    eligible_meals = filter_result.eligible_meals
+    calorie_tolerance_fraction = 0.20
+
+    calorie_target_candidates = [
+        meal
+        for meal in eligible_meals
+        if (
+            abs(
+                meal.calories
+                - context.target_meal_calories
+            )
+            / context.target_meal_calories
+            <= calorie_tolerance_fraction
+        )
+    ]
+
+    protein_target_candidates = [
+        meal
+        for meal in eligible_meals
+        if meal.protein_g
+        >= context.target_meal_protein_g
+    ]
+
+    joint_target_candidates = [
+        meal
+        for meal in eligible_meals
+        if (
+            abs(
+                meal.calories
+                - context.target_meal_calories
+            )
+            / context.target_meal_calories
+            <= calorie_tolerance_fraction
+            and meal.protein_g
+            >= context.target_meal_protein_g
+        )
+    ]
+
+    highest_protein_meal = max(
+        eligible_meals,
+        key=lambda meal: meal.protein_g,
+    )
+
+    print("\nCandidate-pool feasibility:")
+    print(
+        "  calorie_target_candidates="
+        f"{len(calorie_target_candidates)}"
+    )
+    print(
+        "  protein_target_candidates="
+        f"{len(protein_target_candidates)}"
+    )
+    print(
+        "  joint_target_candidates="
+        f"{len(joint_target_candidates)}"
+    )
+    print(
+        "  highest_protein_meal="
+        f"{highest_protein_meal.name}, "
+        f"{highest_protein_meal.calories:.0f} kcal, "
+        f"{highest_protein_meal.protein_g:.1f}g protein"
+    )
 
     reason_counts = Counter(
         reason
